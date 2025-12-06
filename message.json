@@ -1,0 +1,53 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "chat_id": {
+      "type": "string",
+      "description": "Parent chat"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "description": "Message sender"
+    },
+    "content": {
+      "type": "string",
+      "description": "Message text"
+    },
+    "model_version": {
+      "type": "string",
+      "description": "Model that generated this"
+    }
+  },
+  "required": [
+    "chat_id",
+    "role",
+    "content"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "role": "admin"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "role": "admin"
+        }
+      ]
+    }
+  }
+}

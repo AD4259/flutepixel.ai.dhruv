@@ -1,0 +1,47 @@
+{
+  "name": "Chat",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Chat conversation title"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Owner of this chat"
+    },
+    "model_version": {
+      "type": "string",
+      "description": "Model used for this chat"
+    },
+    "last_message": {
+      "type": "string",
+      "description": "Preview of last message"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "role": "admin"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "role": "admin"
+        }
+      ]
+    }
+  }
+}

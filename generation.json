@@ -1,0 +1,61 @@
+{
+  "name": "Generation",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User who created this"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video"
+      ],
+      "description": "Generation type"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Creation prompt"
+    },
+    "result_url": {
+      "type": "string",
+      "description": "Generated content URL"
+    },
+    "model_version": {
+      "type": "string",
+      "description": "Model used"
+    },
+    "settings": {
+      "type": "object",
+      "description": "Size, aspect ratio, etc."
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "prompt"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "role": "admin"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_id": "{{user.id}}"
+        },
+        {
+          "role": "admin"
+        }
+      ]
+    }
+  }
+}
